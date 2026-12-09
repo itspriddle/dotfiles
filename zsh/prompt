@@ -27,7 +27,7 @@ _josh_prompt_precmd() {
   # local dir_prompt="%B%F{blue}%3~%f%b"
   local dir_prompt="%B%F{blue}$(shrink-path -l 2 -s -t)%f%b"
 
-  if [[ -n $SSH_CONNECTION ]]; then
+  if [[ -n $SSH_CONNECTION ]] || [[ $TERM_PROGRAM == rex ]]; then
     host_prompt="%B%F{yellow}${user_format}${host_format}%f:%b"
   fi
 
