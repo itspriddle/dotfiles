@@ -241,6 +241,14 @@ let g:shfmt_extra_args = '-i 2 -sr -ci -s'
 
 " }}}
 
+" vim-togglecursor {{{
+
+if $TERM_PROGRAM == 'rex'
+  let g:togglecursor_force = 'xterm'
+endif
+
+" }}}
+
 " vim-unimpaired {{{
 
 " Open insert mode with 'paste'
