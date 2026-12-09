@@ -82,6 +82,10 @@ if [ "${OSTYPE:0:6}" = darwin ]; then
     export PATH="$HOME/.local/bin:$PATH"
   fi
 
+  if [ -n "$REX_BIN_DIR" ]; then
+    export PATH="$REX_BIN_DIR:$PATH"
+  fi
+
   # Final macOS paths
   export PATH="$HOME/.dotfiles/opt/macos-scripts/bin:$PATH"
 elif [ "${OSTYPE:0:5}" = linux ]; then
