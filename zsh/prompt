@@ -27,12 +27,19 @@ _josh_prompt_precmd() {
   # local dir_prompt="%B%F{blue}%3~%f%b"
   local dir_prompt="%B%F{blue}$(shrink-path -l 2 -s -t)%f%b"
 
-  if [[ -n $SSH_CONNECTION ]] || [[ $TERM_PROGRAM == rex ]]; then
+  # Add this to ~/.zshrc.local to opt in to full prompt:
+  #
+  #   zstyle ':josh:prompt:host' show yes
+  if [[ -n $SSH_CONNECTION ]] || zstyle -t ':josh:prompt:host' show; then
     host_prompt="%B%F{yellow}${user_format}${host_format}%f:%b"
   fi
 
   if [[ $TERM == xterm* ]]; then
-    print -Pn "\\e]0;${SSH_CONNECTION:+${user_format}${host_format}:}%~\\a"
+    if zstyle -t ':josh:prompt:host' show; then
+      print -Pn "\\e]0;${user_format}${host_format}:%~\\a"
+    else
+      print -Pn "\\e]0;${SSH_CONNECTION:+${user_format}${host_format}:}%~\\a"
+    fi
   fi
 
   git_prompt="$(_josh_prompt_vcs_info)"
